@@ -1,0 +1,44 @@
+# The dev container, for VS Code (devcontainer.json points here) and for Docker alone (dev.sh).
+# Everything that shapes the container lives in this file and in the Dockerfile, so both ways get the same one.
+# See README.md in this folder before changing it.
+name: mapstats-dev
+
+services:
+  dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        TZ: ${TZ:-America/Los_Angeles}
+        CLAUDE_CODE_VERSION: latest
+        GIT_DELTA_VERSION: 0.23.0
+        ZSH_IN_DOCKER_VERSION: 1.2.1
+        # dev.sh sets these to your own ids, so files created in /workspace are yours on the host.
+        # VS Code leaves them at 1000 and remaps the user itself.
+        USER_UID: ${USER_UID:-1000}
+        USER_GID: ${USER_GID:-1000}
+    image: mapstats-dev
+    # The firewall (init-firewall.sh) needs these to set up iptables.
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    user: node
+    working_dir: /workspace
+    command: sleep infinity
+    init: true
+    volumes:
+      - ..:/workspace:cached
+      - commandhistory:/commandhistory
+      - claude-config:/home/node/.claude
+    environment:
+      NODE_OPTIONS: --max-old-space-size=4096
+      CLAUDE_CONFIG_DIR: /home/node/.claude
+      POWERLEVEL9K_DISABLE_GITSTATUS: "true"
+    # Vite (npm run dev -- --host) and Netlify dev (npm run dev:netlify), reachable from the host only.
+    ports:
+      - 127.0.0.1:5173:5173
+      - 127.0.0.1:8888:8888
+
+volumes:
+  commandhistory:
+  claude-config:

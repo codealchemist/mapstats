@@ -34,7 +34,7 @@ INDEC's files live under `https://www.indec.gob.ar/ftp/cuadros/`; its page addre
 
 `censo.gob.ar` doesn't send its intermediate certificate. Browsers fetch it on their own, but Node and curl reject the site, so the prefill can't download the census tables. [`censo-download.mjs`](censo-download.mjs) does what browsers do: it fetches the missing certificate from Sectigo and trusts it on top of the usual ones (certificates are still verified).
 
-Run it **on your own machine**, in the same checkout (the dev container's firewall blocks `crt.sectigo.com`). It needs Node 18+ and no `npm install`:
+Run it in the dev container (its firewall allows `censo.gob.ar` and `crt.sectigo.com`) or on your own machine. It needs Node 18+ and no `npm install`:
 
 ```sh
 npm run censo:download                                                # or:

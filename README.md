@@ -56,12 +56,14 @@ Live data is paced to Open-Meteo's free limits, so a large country can take a fe
 
 ## Running the project
 
-Requirements: **Node.js 20** and npm.
+Requirements: **Node.js 24** and npm.
 
 ```bash
 npm install
 npm run dev        # http://localhost:5173
 ```
+
+Or use the dev container, which has Node 24, Claude Code and a firewall limited to the project's data sources. It runs with Docker alone (`.devcontainer/dev.sh`) or in VS Code (**Reopen in Container**): see [`.devcontainer/README.md`](.devcontainer/README.md).
 
 The Vite dev server also serves `/api/news`, using the same handler as production, so the news section works locally.
 

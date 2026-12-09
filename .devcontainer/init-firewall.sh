@@ -55,11 +55,13 @@ fi
 
 echo "Processing GitHub IPs..."
 while read -r cidr; do
-    # ... validation logic ...
+    if [[ ! "$cidr" =~ ^[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}/[0-9]{1,2}$ ]]; then
+        echo "ERROR: Invalid CIDR range from GitHub meta: $cidr"
+        exit 1
+    fi
     echo "Adding GitHub range $cidr"
-    ipset add allowed-domains "$cidr" -exist || true  # Added -exist and || true
+    ipset add allowed-domains "$cidr" -exist
 done < <(echo "$gh_ranges" | jq -r '(.web + .api + .git)[]' | aggregate -q)
-
 
 # Resolve and add other allowed domains
 for domain in \
@@ -69,6 +71,7 @@ for domain in \
     "api.anthropic.com" \
     "zenodo.org" \
     "censo.gob.ar" \
+    "crt.sectigo.com" \
     "www.paho.org" \
     "iris.paho.org" \
     "globaldatalab.org" \
@@ -85,7 +88,6 @@ for domain in \
     "datos.gob.ar" \
     "datosabiertos.enacom.gob.ar" \
     "sentry.io" \
-    "statsig.anthropic.com" \
     "statsig.com" \
     "marketplace.visualstudio.com" \
     "vscode.blob.core.windows.net" \
@@ -99,10 +101,13 @@ do
     fi
     
     while read -r ip; do
-        # ... validation logic ...
+        if [[ ! "$ip" =~ ^[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}$ ]]; then
+            echo "ERROR: Invalid IP from DNS for $domain: $ip"
+            exit 1
+        fi
         echo "Adding $ip for $domain"
-        ipset add allowed-domains "$ip" -exist || true # Added || true as a safety net
-    done < <(echo "$ips" | sort -u) # Added sort -u to prevent duplicates before ipset
+        ipset add allowed-domains "$ip" -exist
+    done < <(echo "$ips" | sort -u)
 done
 
 # Get host IP from default route

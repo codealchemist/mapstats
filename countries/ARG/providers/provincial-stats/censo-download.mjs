@@ -12,9 +12,8 @@
 //     links.tsv (each file's URL, page, link text, size, SHA-256) and pages/ (the HTML read): to find the files of a
 //     new publication, or files that moved.
 //
-// Needs Node 18+ and access to censo.gob.ar and crt.sectigo.com (the dev container's firewall doesn't allow the
-// latter: run it on your own machine, in the same checkout). No npm install needed. It honours robots.txt and waits
-// 3 s between requests.
+// Needs Node 18+ and access to censo.gob.ar and crt.sectigo.com (the dev container's firewall allows both). No npm
+// install needed. It honours robots.txt and waits 3 s between requests.
 import fs from 'node:fs'
 import path from 'node:path'
 import http from 'node:http'
