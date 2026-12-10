@@ -44,4 +44,4 @@
 | `news.js` | News language, edition, ambiguous names, outlets |
 | `providers/<id>/` | One folder per source: metadata, prefill, fixtures, test, README |
 | `data/` | Generated datasets (committed). Do not edit by hand: re-run the prefill. |
-| `geo/` | Generated boundaries and cities (`npm run geo:build -- XXX`) |
+| `geo/` | Generated boundaries and cities (`npm run geo -- XXX`) |
