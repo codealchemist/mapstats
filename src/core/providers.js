@@ -1,4 +1,4 @@
-// Provider registry: the global providers plus every country's own (docs/architecture.md §4.2), and what the
+// Provider registry: the global providers plus every country's own, and what the
 // scoring and UI derive from them: which provider supplies each indicator, source families and their base
 // reliability.
 import { GLOBAL_PROVIDERS, ALWAYS_ON } from '../providers/index.js'

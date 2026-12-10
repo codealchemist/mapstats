@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://mapstats.app/schemas/dataset.schema.json",
   "title": "MapStats country dataset",
-  "description": "Output of a provider prefill (countries/<ISO3>/data/<provider>.json). See docs/architecture.md section 4.4. Indicator ids, place ids and value ranges are checked against the catalogue and geo by `npm run country:check`, beyond this schema.",
+  "description": "Output of a provider prefill (countries/<ISO3>/data/<provider>.json). Indicator ids, place ids and value ranges are checked against the catalogue and geo by `npm run country:check`, beyond this schema.",
   "type": "object",
   "required": [
     "schema",
