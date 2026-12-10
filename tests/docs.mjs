@@ -8,6 +8,7 @@ import { ROOT } from '../tools/cli/context.mjs'
 
 const scripts = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).scripts
 const docs = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '--', '*.md'], { cwd: ROOT, encoding: 'utf8' }).split('\n').filter(Boolean)
+  .filter((f) => !f.startsWith('evals/agent-text/text/')) // eval inputs, valid where build_condition.py installs them
 const ROOTS = /^(src|tools|countries|tests|scripts|netlify|docs|\.github|\.devcontainer)\//
 const placeholder = /[<>*…{}]|XXX|CHL\/|\.\.\./
 
