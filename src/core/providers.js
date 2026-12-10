@@ -36,7 +36,11 @@ export const localFirst = (providers) => [...providers.filter((p) => p.country),
 const indicatorProvider = {}
 for (const p of PROVIDERS) {
   for (const id of p.provides) {
-    if (indicatorProvider[id]) throw new Error(`Indicator ${id} is provided by both ${indicatorProvider[id].id} and ${p.id}`)
+    if (indicatorProvider[id]) {
+      throw new Error(`Indicator ${id} is provided by both ${indicatorProvider[id].id} and ${p.id}. The registry has one provider ` +
+        'per indicator across all countries: a second country supplying it needs providerOf and familyOf made country-scoped ' +
+        "here (a core change). Don't drop it from provides: the app would then credit the other country's source.")
+    }
     indicatorProvider[id] = p
   }
 }

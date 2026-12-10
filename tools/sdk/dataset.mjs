@@ -3,7 +3,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { indicatorById, scoreRange } from '../../src/data/metrics.js'
-import { providersFor } from '../../src/core/providers.js'
+import { providersFor, providerById } from '../../src/core/providers.js'
 import { LEVELS } from '../../src/core/resolve.js'
 
 /**
@@ -39,6 +39,10 @@ export function checkDataset(ds, { country, regionIds, places }) {
         const ind = indicatorById[k]
         if (!ind) { err(`unknown indicator ${k} (not in src/data/metrics.js)`); continue }
         if (v !== null && typeof v !== 'number') { err(`${level} ${id} ${k}: ${JSON.stringify(v)} is not a number`); continue }
+        if (!indicators[k] && !providerById(providerOfValue(k))?.provides.includes(k)) {
+          err(`${k}: its provider ${providerOfValue(k)} doesn't list it in provides, so the app would credit another source with these values. ` +
+            'If another country already provides it, attributing them needs the provider registry made country-scoped (src/core/providers.js), a core change.')
+        }
         const s = (indicators[k] ||= { provider: providerOfValue(k), levels: {}, min: Infinity, max: -Infinity, outside: 0, range: scoreRange(k) })
         if (v == null) continue
         s.levels[level] = (s.levels[level] || 0) + 1
