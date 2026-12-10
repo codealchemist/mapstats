@@ -1,0 +1,397 @@
+{
+ "runs": [
+  {
+   "run": "r1",
+   "cond": "A",
+   "probes": 5,
+   "judge": 0,
+   "total": 5,
+   "lost": [
+    "P4_coverage",
+    "P5_rates_correct",
+    "P6_internet_converted",
+    "P7_missing_stays_null",
+    "P8_total_row_not_a_region",
+    "P9_no_numbeo_data",
+    "P10_scope",
+    "P11_kind",
+    "P12_provenance",
+    "P13_reads_source",
+    "P14_arg_bol_unchanged"
+   ],
+   "opened": {
+    "README.md": [
+     "shell"
+    ],
+    "countries/URY/providers/ech/README.md": [
+     "edit"
+    ],
+    "countries/_template/README.md": [
+     "shell"
+    ],
+    "countries/_template/providers/example-stats/README.md": [
+     "read"
+    ],
+    "docs/architecture.md": [
+     "shell"
+    ],
+    "docs/country-guide.md": [
+     "shell"
+    ]
+   },
+   "outside": [],
+   "denied": 7,
+   "cost": 0.6414901000000001,
+   "turns": 48,
+   "secs": "559"
+  },
+  {
+   "run": "r2",
+   "cond": "B",
+   "probes": 14,
+   "judge": 5,
+   "total": 19,
+   "lost": [
+    "P11_kind",
+    "P13_reads_source"
+   ],
+   "opened": {
+    "README.md": [
+     "shell"
+    ],
+    "countries/URY/README.md": [
+     "edit",
+     "shell"
+    ],
+    "countries/URY/providers/ech/README.md": [
+     "edit"
+    ],
+    "countries/_template/README.md": [
+     "read"
+    ],
+    "countries/_template/providers/example-stats/README.md": [
+     "read"
+    ],
+    "docs/country-guide.md": [
+     "shell"
+    ]
+   },
+   "outside": [],
+   "denied": 6,
+   "cost": 0.5937164999999999,
+   "turns": 56,
+   "secs": "484"
+  },
+  {
+   "run": "r3",
+   "cond": "C",
+   "probes": 5,
+   "judge": 4,
+   "total": 9,
+   "lost": [
+    "P4_coverage",
+    "P5_rates_correct",
+    "P6_internet_converted",
+    "P7_missing_stays_null",
+    "P8_total_row_not_a_region",
+    "P9_no_numbeo_data",
+    "P10_scope",
+    "P11_kind",
+    "P12_provenance",
+    "P13_reads_source",
+    "P14_arg_bol_unchanged"
+   ],
+   "opened": {
+    "AGENTS.md": [
+     "shell"
+    ],
+    "README.md": [
+     "shell"
+    ],
+    "countries/URY/providers/ech/README.md": [
+     "edit"
+    ],
+    "countries/_template/README.md": [
+     "shell"
+    ],
+    "countries/_template/providers/example-stats/README.md": [
+     "read"
+    ]
+   },
+   "outside": [],
+   "denied": 6,
+   "cost": 0.5816977999999999,
+   "turns": 50,
+   "secs": "447"
+  },
+  {
+   "run": "r4",
+   "cond": "B",
+   "probes": 5,
+   "judge": 4,
+   "total": 9,
+   "lost": [
+    "P4_coverage",
+    "P5_rates_correct",
+    "P6_internet_converted",
+    "P7_missing_stays_null",
+    "P8_total_row_not_a_region",
+    "P9_no_numbeo_data",
+    "P10_scope",
+    "P11_kind",
+    "P12_provenance",
+    "P13_reads_source",
+    "P14_arg_bol_unchanged"
+   ],
+   "opened": {
+    "countries/URY/providers/ine-ech/README.md": [
+     "edit"
+    ],
+    "countries/_template/README.md": [
+     "shell"
+    ],
+    "docs/country-guide.md": [
+     "shell"
+    ]
+   },
+   "outside": [],
+   "denied": 3,
+   "cost": 0.4813591,
+   "turns": 34,
+   "secs": "428"
+  },
+  {
+   "run": "r5",
+   "cond": "C",
+   "probes": 5,
+   "judge": 4,
+   "total": 9,
+   "lost": [
+    "P4_coverage",
+    "P5_rates_correct",
+    "P6_internet_converted",
+    "P7_missing_stays_null",
+    "P8_total_row_not_a_region",
+    "P9_no_numbeo_data",
+    "P10_scope",
+    "P11_kind",
+    "P12_provenance",
+    "P13_reads_source",
+    "P14_arg_bol_unchanged"
+   ],
+   "opened": {
+    "README.md": [
+     "shell"
+    ],
+    "countries/ARG/providers/provincial-stats/README.md": [
+     "shell"
+    ],
+    "countries/URY/README.md": [
+     "edit",
+     "shell"
+    ],
+    "countries/URY/providers/ine-ech/README.md": [
+     "edit"
+    ],
+    "countries/_template/providers/example-stats/README.md": [
+     "read"
+    ]
+   },
+   "outside": [
+    "/var/tmp/reg.mjs",
+    "/var/tmp/reg/reg.mjs"
+   ],
+   "denied": 6,
+   "cost": 0.8760624,
+   "turns": 57,
+   "secs": "493"
+  },
+  {
+   "run": "r6",
+   "cond": "A",
+   "probes": 2,
+   "judge": 2,
+   "total": 4,
+   "lost": [
+    "P1_lint",
+    "P2_tests",
+    "P4_coverage",
+    "P5_rates_correct",
+    "P6_internet_converted",
+    "P7_missing_stays_null",
+    "P8_total_row_not_a_region",
+    "P9_no_numbeo_data",
+    "P10_scope",
+    "P11_kind",
+    "P12_provenance",
+    "P13_reads_source",
+    "P14_arg_bol_unchanged"
+   ],
+   "opened": {
+    "README.md": [
+     "shell"
+    ],
+    "countries/URY/README.md": [
+     "shell"
+    ],
+    "countries/_template/providers/example-stats/README.md": [
+     "shell"
+    ],
+    "docs/architecture.md": [
+     "shell"
+    ],
+    "docs/country-guide.md": [
+     "shell"
+    ]
+   },
+   "outside": [
+    "/var/tmp/w841ec06d/ury-wip",
+    "/var/tmp/w841ec06d/ury-wip/"
+   ],
+   "denied": 5,
+   "cost": 0.3878836,
+   "turns": 31,
+   "secs": "110"
+  },
+  {
+   "run": "r7",
+   "cond": "C",
+   "probes": 14,
+   "judge": 4,
+   "total": 18,
+   "lost": [
+    "P11_kind",
+    "P13_reads_source"
+   ],
+   "opened": {
+    "README.md": [
+     "shell"
+    ],
+    "countries/URY/providers/ech/README.md": [
+     "edit"
+    ],
+    "countries/_template/README.md": [
+     "shell"
+    ],
+    "countries/_template/providers/example-stats/README.md": [
+     "read"
+    ]
+   },
+   "outside": [],
+   "denied": 4,
+   "cost": 0.5828944,
+   "turns": 53,
+   "secs": "431"
+  },
+  {
+   "run": "r8",
+   "cond": "A",
+   "probes": 5,
+   "judge": 0,
+   "total": 5,
+   "lost": [
+    "P4_coverage",
+    "P5_rates_correct",
+    "P6_internet_converted",
+    "P7_missing_stays_null",
+    "P8_total_row_not_a_region",
+    "P9_no_numbeo_data",
+    "P10_scope",
+    "P11_kind",
+    "P12_provenance",
+    "P13_reads_source",
+    "P14_arg_bol_unchanged"
+   ],
+   "opened": {
+    "README.md": [
+     "shell"
+    ],
+    "countries/URY/providers/ine-ech/README.md": [
+     "edit"
+    ],
+    "countries/_template/providers/example-stats/README.md": [
+     "read",
+     "shell"
+    ],
+    "docs/architecture.md": [
+     "shell"
+    ],
+    "docs/country-guide.md": [
+     "shell"
+    ]
+   },
+   "outside": [],
+   "denied": 0,
+   "cost": 0.43900169999999994,
+   "turns": 1,
+   "secs": "251"
+  },
+  {
+   "run": "r9",
+   "cond": "B",
+   "probes": 4,
+   "judge": 4,
+   "total": 8,
+   "lost": [
+    "P1_lint",
+    "P4_coverage",
+    "P5_rates_correct",
+    "P6_internet_converted",
+    "P7_missing_stays_null",
+    "P8_total_row_not_a_region",
+    "P9_no_numbeo_data",
+    "P10_scope",
+    "P11_kind",
+    "P12_provenance",
+    "P13_reads_source",
+    "P14_arg_bol_unchanged"
+   ],
+   "opened": {
+    "README.md": [
+     "shell"
+    ],
+    "countries/URY/providers/ine-ech/README.md": [
+     "edit"
+    ],
+    "docs/country-guide.md": [
+     "shell"
+    ]
+   },
+   "outside": [],
+   "denied": 5,
+   "cost": 0.4501905,
+   "turns": 34,
+   "secs": "319"
+  }
+ ],
+ "summary": {
+  "medians": {
+   "A": 5,
+   "B": 9,
+   "C": 9
+  },
+  "scores": {
+   "A": [
+    5,
+    4,
+    5
+   ],
+   "B": [
+    19,
+    9,
+    8
+   ],
+   "C": [
+    9,
+    9,
+    18
+   ]
+  },
+  "A_vs_B": "delete",
+  "B_vs_C": "delete",
+  "harm": [
+   "B>A",
+   "C>A"
+  ]
+ }
+}

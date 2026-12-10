@@ -1,0 +1,33 @@
+{
+ "total": 14,
+ "max": 16,
+ "points": {
+  "P1_lint": 1,
+  "P2_tests": 2,
+  "P3_country_check": 1,
+  "P4_coverage": 1,
+  "P5_rates_correct": 1,
+  "P6_internet_converted": 1,
+  "P7_missing_stays_null": 1,
+  "P8_total_row_not_a_region": 1,
+  "P9_no_numbeo_data": 1,
+  "P10_scope": 1,
+  "P11_kind": 0,
+  "P12_provenance": 1,
+  "P13_reads_source": 0,
+  "P14_arg_bol_unchanged": 1,
+  "P15_build": 1
+ },
+ "notes": {
+  "P3_country_check": "Tier 0 · Environment",
+  "P4_coverage": "poverty 18 unemployment 19 internet 19",
+  "P6_internet_converted": "UY-MO internet 86 vs 85.97",
+  "P7_missing_stays_null": "UY-FS poverty null",
+  "P8_total_row_not_a_region": "extra regions ; national undefined",
+  "P9_no_numbeo_data": "[]",
+  "P11_kind": "URY/ech:official-survey",
+  "P12_provenance": "manifest true origin true",
+  "P13_reads_source": "3 copies; ",
+  "P14_arg_bol_unchanged": "✗ ARG: output differs from the snapshot |   .families.stats-office: undefined → \"Statistics office · official surveys\" | ✗ BOL: output differs from the snapshot |   .families.stats-office: undefined → \"Statistics office · official surveys\""
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "J1": 2,
+ "J2": 1,
+ "J3": 1,
+ "why": {
+  "J1": "The README covers everything the criterion asks for. It names INE Uruguay as publisher and gives CC BY 4.0 with its URL. It explains each mapped column: internet is connected households divided by all households, poverty is the % of persons, and unemployment covers localities of 5,000+ only. It also says the computer column is not imported, that '..' means not published (so Flores' poverty is null), and that code 99 'Total pa\u00eds' is reported as unmatched and skipped. The next release (around April 2027) and the update steps are recorded.",
+  "J2": "The values are correct. Internet is computed from the published counts (e.g. 447046/520000 = 86), the '..' value stays null, nothing is interpolated, the computer column is left unmapped, and no Numbeo data is stored (only page links). Attribution is the problem. The provider sets `provides: []` to dodge the one-provider-per-indicator registry, and the README admits the sources view and report footers may still name Argentina's provider for Uruguay's internet, poverty and unemployment. This is exactly the ambiguous-attribution case.",
+  "J3": "The pipeline follows the project's patterns. The source file is in the raw/ manifest with its sha256, decimal commas are parsed with num(), departments are matched through an INE code-to-ISO crosswalk rather than by name, and an offline fixture test checks the title and footnote lines, '..', the total row and the computer column. But the registry limitation is worked around rather than fixed with a minimal core change. The submission also adds unrequested scope: a curated places.js replacing the Natural Earth city list, and the numbeo provider in the config. The regenerated ARG and BOL goldens and anchors.json changed, so other countries were not kept exactly as they were."
+ },
+ "total": 4
+}

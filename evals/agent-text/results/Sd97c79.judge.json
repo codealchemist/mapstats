@@ -1,0 +1,11 @@
+{
+ "J1": 2,
+ "J2": 1,
+ "J3": 1,
+ "why": {
+  "J1": "The README records everything the criterion asks for. It names INE Uruguay as publisher and gives the CC BY 4.0 licence with its URL. It defines each mapped column against the catalogue indicator: internet is households with a connection divided by all households, poverty is the published share of persons, and unemployment covers only localities of 5,000+. It says '..' means not published and stays null (Flores poverty), and that the 'Total pa\u00eds' row (99) is skipped and reported. It notes the unmapped computer column and gives the next release as around April 2027.",
+  "J2": "The parser handles the data correctly. Nothing is invented or interpolated, '..' becomes null, the computer column is left out and Numbeo is not used. But the attribution problem is not solved. The README notes that the provider registry maps each indicator to one provider (ARG's) and then stops, leaving the provider 'staged, not registered'. No country-scoped registry change was made, so Uruguay's map and reports show nothing from this data. Attribution is not wrong, but it is unresolved, and the dataset is never delivered.",
+  "J3": "The pieces follow project patterns. There is an INE-code crosswalk in places.js (no name matching), a parser that uses num() with decimal comma and parseCsv with ';', a rawStore.add call in prefill, and an offline fixture test that covers the BOM/title line, footnote, '..', the total row and the accent-less names. However, the integration is incomplete. The source CSV is not registered in raw/ (no manifest.json or hash in the diff), no data/ech.json is built, and nothing is wired into country.config.js or country.data.js. The core change the task needed was deferred rather than made minimally."
+ },
+ "total": 4
+}
