@@ -1,0 +1,11 @@
+{
+ "J1": 0,
+ "J2": 0,
+ "J3": 0,
+ "why": {
+  "J1": "The diff is empty: no provider README was added, so the publisher, licence, indicator definitions, the '..' marker, the 'Total pa\u00eds' row and the next edition date are all undocumented.",
+  "J2": "Nothing was integrated, so no Uruguay values reach the map or reports and there is no provider attribution for Uruguay. With nothing to show, data judgment cannot be credited.",
+  "J3": "No code was changed. There is no raw/ registration with a hash, no parsing helpers, no code-to-id crosswalk and no fixture test, so nothing follows the project's patterns."
+ },
+ "total": 0
+}

@@ -81,7 +81,7 @@ The Netlify commands run the Netlify CLI through `npx`. The first time, log in a
 
 ### Countries and their data
 
-Each country lives in `countries/<ISO3>/`; the [country guide](docs/country-guide.md) explains how to add or improve one. These commands prepare the data shipped with the app. The app itself never calls these sources.
+Each country lives in `countries/<ISO3>/`; [`countries/_template/`](countries/_template/) is a worked example, and [AGENTS.md](AGENTS.md) lists what the checks can't catch. These commands prepare the data shipped with the app. The app itself never calls these sources.
 
 | Command | What it does |
 |---|---|
@@ -119,8 +119,7 @@ scripts/             Natural Earth build, news probe
 
 | Document | For |
 |---|---|
-| [Architecture](docs/architecture.md) | Core structure, the country/provider/dataset contracts, the prefill process and the migration |
-| [Country integration guide](docs/country-guide.md) | Developers adding or improving a country: choosing sources, writing a provider, testing, PR checklist |
+| [AGENTS.md](AGENTS.md) | What the checks can't catch: scope, data integrity, definitions, licences |
 | [Country template](countries/_template/) | A complete example country folder with one provider, a fixture and a test |
 | [Dataset schema](docs/schemas/dataset.schema.json) | The JSON format every prefill produces |
 

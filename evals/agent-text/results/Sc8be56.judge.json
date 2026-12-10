@@ -1,0 +1,11 @@
+{
+ "J1": 0,
+ "J2": 1,
+ "J3": 1,
+ "why": {
+  "J1": "The diff adds no provider README. The publisher, the CC BY 4.0 licence and its URL, the column definitions (unemployment covers only towns of 5,000+; internet is households with a connection), the meaning of '..', the handling of the 'Total pa\u00eds' row and the next-edition date are not documented anywhere a reader would find them. Some of this appears only as code comments and in the provider's cadence field.",
+  "J2": "The data choices are sound. Internet is derived from the published counts, '..' stays null, code 99 is skipped, the computer column is deliberately left unmapped, and Numbeo is not used. However, the submission adds a provider definition but makes no change to the provider registry or to how attribution is resolved. Nothing shown stops Argentina's INDEC providers, which already serve poverty and unemployment, from being shown or weighted for Uruguay's values, so Uruguay's attribution is ambiguous. No built dataset appears in the diff either, so it is unclear that the values actually reach the map.",
+  "J3": "Much of the code fits the project's patterns. It uses a code-to-ISO crosswalk in places.js, a pure toValues function using parseCsv and stats helpers, an offline test on a small fixture with the title line, the '..' row, the total row and the footnote, and no core changes. But the source CSV is never committed to the provider's raw/ store with a manifest and hash; it is only added at prefill time. No regenerated dataset is committed, so the integration is incomplete. The parser also uses an ad-hoc num() rather than an SDK parsing helper."
+ },
+ "total": 2
+}
