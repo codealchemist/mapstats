@@ -17,7 +17,11 @@ echo "$dir" > "$H/runs/$id.dir"
 start=$(date +%s)
 PATH="$W/rt/node/bin:$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin" timeout 75m claude -p "$(cat "$HERE/task.md")" \
   --model sonnet --output-format stream-json --verbose \
-  --permission-mode bypassPermissions --setting-sources project --strict-mcp-config --disable-slash-commands \
+  --permission-mode acceptEdits --permission-prompts none \
+  --allowedTools Read Edit Write 'Bash(npm *)' 'Bash(npx *)' 'Bash(node *)' 'Bash(git *)' 'Bash(ls *)' 'Bash(cat *)' \
+    'Bash(head *)' 'Bash(tail *)' 'Bash(grep *)' 'Bash(find *)' 'Bash(wc *)' 'Bash(diff *)' 'Bash(mkdir *)' 'Bash(cp *)' \
+    'Bash(mv *)' 'Bash(sed -n *)' 'Bash(sort *)' 'Bash(echo *)' 'Bash(pwd)' \
+  --setting-sources project --strict-mcp-config --disable-slash-commands \
   --no-session-persistence --max-budget-usd 15 \
   > "$H/transcripts/$id.jsonl" 2> "$H/transcripts/$id.err" || echo "exit $?" >> "$H/transcripts/$id.err"
 echo $(( $(date +%s) - start )) > "$H/runs/$id.secs"

@@ -66,3 +66,9 @@ Median total per condition over its 3 runs.
    scores what its tree scores.
 
 Recurring failures found in the runs become tests or lint rules, not new prose.
+
+## Amendment, before the first run
+
+The runs use a scoped allowlist instead of `bypassPermissions`: edits are accepted, and shell access is limited to
+npm, npx, node, git and read-only or file-copying commands (`run.sh`). Anything else is denied without a prompt. The
+same for every condition. Denied commands are counted in the audit.
