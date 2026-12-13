@@ -2,7 +2,7 @@ import { useCallback, useMemo, useRef, useState } from 'react'
 import {
   X, FileText, FileSpreadsheet, ExternalLink, MapPin, Building2, Users, Mountain, Thermometer, CloudRain,
   Wind, Sun, LoaderCircle, ShieldAlert, Database, Columns3, CircleAlert, Activity, ChevronRight, Smile, Meh, Frown, Info,
-  TriangleAlert, CloudDownload,
+  TriangleAlert, CloudDownload, RotateCw,
 } from 'lucide-react'
 import { CATEGORIES, INDICATORS, indicatorById } from '../data/metrics.js'
 import { ICONS } from './icons.js'
@@ -366,7 +366,8 @@ export function ReportPanel({ entity, model, country, live, theme, onClose, onSe
               </div>
             )}
             <MissingStats entity={entity} ids={HAZARD_KEYS.filter((k) => !isOwnValue(entity, k))} />
-            <FloodWatch flood={live.flood?.[entity.id]} status={live.status.flood} isCity={isCity} onLoad={() => live.load('flood')} />
+            <FloodWatch flood={live.flood?.[entity.id]} status={live.status.flood} error={live.errors.flood} isCity={isCity}
+              onLoad={() => live.load('flood')} onRetry={() => live.retry('flood')} />
             {quakes && (
               <>
                 <div className="kv">
@@ -641,7 +642,7 @@ function WeightDetails({ weighted }) {
   )
 }
 
-function FloodWatch({ flood, status, isCity, onLoad }) {
+function FloodWatch({ flood, status, error, isCity, onLoad, onRetry }) {
   if (!isCity) return null
   // River flow loads on demand (hooks/useLiveData.js): one request for the whole country's cities.
   if (status === 'off') {
@@ -654,7 +655,18 @@ function FloodWatch({ flood, status, isCity, onLoad }) {
   }
   // Flood data arrives in chunks: show this place's data as soon as its chunk is in, even while
   // the rest of the country is still loading.
-  if (!flood) return status === 'loading' ? <div className="kv"><span>River flood watch <LoaderCircle size={12} className="spin muted inline" /></span></div> : null
+  if (!flood && status === 'loading') return <div className="kv"><span>River flood watch <LoaderCircle size={12} className="spin muted inline" /></span></div>
+  // The load failed for this place (the whole layer, or the chunk it was in): say so and offer to retry the places
+  // still missing, rather than dropping the row the user just asked for.
+  if (!flood && (status === 'error' || status === 'partial')) {
+    return (
+      <div className="kv flood-load">
+        <span>River flood watch <span className="muted small">· couldn’t load{error ? `: ${error}` : ''}</span></span>
+        <button className="btn ghost" onClick={onRetry}><RotateCw size={13} /> Retry</button>
+      </div>
+    )
+  }
+  if (!flood) return null
   if (!flood.river) return <p className="chart-foot">River flood watch: no significant river in the GloFAS cell at this location (median flow under 1 m³/s).</p>
   const lvl = floodLevel(flood.floodWatch ?? 0)
   const tone = { normal: 'good', near: 'warning', above: 'serious', 'well-above': 'critical' }[lvl.id]
