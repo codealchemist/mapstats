@@ -100,11 +100,13 @@ async function run(browser, device, storageState) {
   if (args.mock) {
     const mocks = path.resolve('tests/e2e/mocks.js')
     if (!fs.existsSync(mocks)) throw new Error('--mock needs tests/e2e/mocks.js (not on this branch)')
-    await (await import(mocks)).mockServices(page)
+    await (await import(mocks)).mockServices(page, { appOrigin: URL_ })
   }
   await page.goto(URL_)
   await page.getByRole('region', { name: 'Map' }).or(page.locator('canvas')).first().waitFor({ timeout: 30_000 })
-  if (!storageState) await waitLive(page)
+  // Even with the first pass's cache, the phone may still have loading to do: failed chunks aren't cached, and a full
+  // storage quota can clear the cache. waitLive returns at once when nothing loads.
+  await waitLive(page)
 
   await step('map', () => shoot(page, device, 'map', 'The country map, MapStats score'))
   await step('ranking', async () => {
@@ -148,12 +150,15 @@ async function run(browser, device, storageState) {
     await shoot(page, device, 'compare', `Comparison: ${PLACES.join(', ')}`)
     await page.keyboard.press('Escape')
   })
-  for (const [title, name, caption] of [['Methodology & sources', 'methodology', 'Methodology'], ['Data sources', 'sources', 'Data sources']]) {
+  for (const [title, label, name, caption] of [['Methodology & sources', 'How scores work', 'methodology', 'Methodology'], ['Data sources', 'Data sources', 'sources', 'Data sources']]) {
     await step(name, async () => {
-      // On phones these sit in the "More" menu.
-      const direct = page.getByTitle(title)
-      if (!(await direct.isVisible().catch(() => false))) await page.getByTitle('More').click()
-      await page.getByTitle(title).or(page.getByRole('menuitem', { name: new RegExp(caption, 'i') })).first().click()
+      // On phones the top-bar buttons stay in the page, hidden, and these sit in the "More" menu under their label.
+      const direct = page.getByTitle(title, { exact: true })
+      if (await direct.isVisible().catch(() => false)) await direct.click()
+      else {
+        await page.getByTitle('More', { exact: true }).click()
+        await page.getByRole('menuitem', { name: label, exact: true }).click()
+      }
       await shoot(page, device, name, caption)
       await page.keyboard.press('Escape')
     })
