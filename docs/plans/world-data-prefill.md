@@ -182,10 +182,11 @@ Each maintainer runs the CLI for their countries and opens a PR. The data-refres
 1. **Yearly weather summaries:**
    - Each country's `country.data.js` loads only its newest weather file. For example, `import.meta.glob('./data/*-weather.json')` gives one loader per year without loading any of them, and the app imports only the newest.
    - `batch()` for climate, UV and heat and cold stress starts from that file. It fetches only places that are missing or whose coordinates moved, and fetches the whole layer if the country has no file yet.
+   - **Places fetched to fill gaps use the file's year.** `fetchClimateBatch()`, `fetchUvBatch()` and `fetchThermalBatch()` take the year as a parameter instead of always calling `lastFullYear()`. The year sets both the request dates and the `localStorage` key (`clim3:<year>`, `thermal:<year>`, …), so one map never mixes years under one label. Without a file, the year is `lastFullYear()`, as today. This matters from January to the first run, when the newest file is two years back.
 2. **City normals:**
    - Load the country's newest normals file in the background once the map has finished loading. It isn't needed for the map, so it shouldn't compete with it.
    - A report that opens before the file arrives waits for that same download instead of fetching from Open-Meteo.
-   - A report fetches the 10-year series live only when the country has no normals file or the city isn't in it.
+   - A report fetches the 10-year series live only when the country has no normals file or the city isn't in it. That live series ends at the normals file's year, the same way `fetchClimateDetail()` takes the end year as a parameter, so it matches the other cities. Without a file, it ends at `lastFullYear()`.
 3. **Year label:** show the year of the data, and "provisional" until the April run ("Climate 2025, provisional"). From January to the first run, the newest committed year is two years back. That's expected: visitors spend no quota on it.
 4. **Browser cache:** `localStorage` keeps working for the live layers and for places fetched live. Committed data ships with the site and doesn't need it.
 
@@ -193,7 +194,7 @@ Each maintainer runs the CLI for their countries and opens a PR. The data-refres
 
 1. **Yearly weather summaries:**
    - the `open-meteo` provider, provisional and final runs, and its tests
-   - the visitor flow for the map, with tests
+   - the visitor flow for the map, with tests, including the year parameter on the batch fetches
    - the year and status label
    - a first run for Argentina
 2. **City normals:**
@@ -217,7 +218,9 @@ Each maintainer runs the CLI for their countries and opens a PR. The data-refres
 - **Client tests** (the pattern of `src/lib/test/live.mjs`):
   - places in the file aren't fetched
   - missing places and places whose coordinates moved are fetched
-  - a country without a file fetches everything
+  - a country without a file fetches everything, for `lastFullYear()`
+  - after the new year, before the first run (the newest file is two years back): places that are missing or have moved are fetched for the file's year, and cached under that year's key, not `lastFullYear()`'s
+  - a city missing from an older normals file gets a live 10-year series ending at the file's year
   - a report opened before the normals file arrives waits for it rather than fetching live
 - **Manual:**
   - run the prefill for one country
