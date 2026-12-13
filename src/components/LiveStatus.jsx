@@ -34,6 +34,8 @@ const failed = (s) => s === 'error' || s === 'partial'
 const stalled = (i, notice) => !!notice?.hosts?.has(i.host)
 const pct = (done, total) => (total ? Math.floor((done / total) * 100) : 0)
 const clock = (t) => new Date(t).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+/** "Open-Meteo’s hourly limit lifts at about 13:00", for one service's block ({ limit, until } from the queue). */
+export const blockTitle = (b) => `Open-Meteo’s ${b.limit} limit lifts at about ${clock(b.until)}`
 
 /** "<1 min left", "~3 min left", or null when there's no reliable rate yet. */
 function timeLeft(remaining, rate) {
@@ -101,7 +103,9 @@ export function summarize({ status, progress = {}, startedAt, standards }) {
  */
 export function retryPlan(problems, notice, onRetry) {
   const layers = problems.filter((i) => !stalled(i, notice))
-  const title = notice?.kind === 'blocked' ? `Open-Meteo’s limit lifts at about ${clock(notice.until)}` : undefined
+  // Until when: the first of the blocked failed layers' own limits to lift.
+  const next = problems.filter((i) => stalled(i, notice)).map((i) => notice.blocks.get(i.host)).sort((a, b) => a.until - b.until)[0]
+  const title = next ? blockTitle(next) : undefined
   return { any: problems.length > 0, blocked: !layers.length, title, run: () => layers.forEach((i) => onRetry(i.key)) }
 }
 
@@ -112,14 +116,25 @@ export function retryPlan(problems, notice, onRetry) {
 export function queueNotice(queue, now) {
   const blocks = queue.blocked.filter((b) => HOSTS.has(b.host))
   if (blocks.length) {
-    const hosts = new Set(blocks.map((b) => b.host)), until = Math.max(...blocks.map((b) => b.until))
-    const limit = blocks.some((b) => b.limit === 'daily') ? 'daily' : 'hourly'
-    const layers = LAYERS.filter((l) => hosts.has(l.host)).map((l) => l.label).join(', ')
-    return { kind: 'blocked', hosts, until, short: `Open-Meteo limit until ${clock(until)}`, text: `${limitText(limit)} (${layers}). Those layers can’t load until about ${clock(until)}; what already loaded stays. Retry then.` }
+    // Each service keeps its own limit and lift time: an hourly block on one and a daily block on another lift apart.
+    const byHost = new Map(blocks.map((b) => [b.host, b]))
+    const groups = new Map()
+    for (const b of blocks) {
+      const k = `${b.limit}:${b.until}`
+      groups.set(k, { limit: b.limit, until: b.until, layers: [...(groups.get(k)?.layers || []), ...LAYERS.filter((l) => l.host === b.host).map((l) => l.label)] })
+    }
+    const ordered = [...groups.values()].sort((a, b) => a.until - b.until)
+    const first = ordered[0].until, last = ordered.at(-1).until
+    return {
+      kind: 'blocked', hosts: new Set(byHost.keys()), blocks: byHost,
+      lead: ordered.length > 1 ? 'Open-Meteo limits' : 'Open-Meteo limit',
+      when: first === last ? `until ${clock(first)}` : `until ${clock(first)}–${clock(last)}`,
+      text: `${ordered.map((g) => `${limitText(g.limit)} (${g.layers.join(', ')}): ${g.layers.length > 1 ? 'they' : 'it'} can’t load until about ${clock(g.until)}`).join('. ')}. What already loaded stays; retry then.`,
+    }
   }
   if (queue.pausedUntil > now) {
     const s = Math.max(1, Math.ceil((queue.pausedUntil - now) / 1000))
-    return { kind: 'paused', short: `paused · ${s} s`, text: `Open-Meteo’s per-minute limit was reached: requests resume in ${s} s and retry on their own.` }
+    return { kind: 'paused', lead: null, when: `paused · ${s} s`, text: `Open-Meteo’s per-minute limit was reached: requests resume in ${s} s and retry on their own.` }
   }
   return null
 }
@@ -158,7 +173,7 @@ export function LivePanel({ rows, off, busy, overall, eta, ready, scoresPending,
             <span className="live-bar" aria-hidden="true"><span style={{ width: `${pct(i.done, i.p.total)}%` }} /></span>
             <span className="live-state">
               {failed(i.s)
-                ? <button className="btn sm" onClick={() => onRetry(i.key)} disabled={stuck} title={stuck ? plan.title : undefined} aria-label={`Retry ${i.label}`}><RotateCw size={12} /> Retry</button>
+                ? <button className="btn sm" onClick={() => onRetry(i.key)} disabled={stuck} title={stuck ? blockTitle(notice.blocks.get(i.host)) : undefined} aria-label={`Retry ${i.label}`}><RotateCw size={12} /> Retry</button>
                 : stateText(i)}
             </span>
             {(failed(i.s) || i.p.failed > 0) && errors[i.key] && (
@@ -214,8 +229,9 @@ export function LiveStatus({ status, progress = {}, errors = {}, error, startedA
             title={open ? 'Hide details' : 'Show each layer’s status'}>
             {busy ? <Ring value={overall} /> : <CircleAlert size={14} className="warn-icon" />}
             <b>{busy ? `Live data ${overall}%` : <>Live data incomplete<span className="live-extra">: {problems.map((i) => i.label).join(', ')}</span></>}</b>
-            {failedPoints > 0 && <span className="live-fail">{failedPoints} failed</span>}
-            {notice ? <span className="live-wait">{notice.short}</span> : eta && <span className="live-extra">{eta}</span>}
+            {/* Phones keep one short line: with a limit notice, the failure count moves to the panel. */}
+            {failedPoints > 0 && <span className={`live-fail${notice ? ' live-extra' : ''}`}>{failedPoints} failed</span>}
+            {notice ? <span className="live-wait">{notice.lead && <span className="live-extra">{notice.lead} </span>}{notice.when}</span> : eta && <span className="live-extra">{eta}</span>}
             {busy && <span className="live-extra">{ready} of {rows.length} ready</span>}
             {scoresPending && <span className="live-provisional live-extra">scores provisional</span>}
             {open ? <ChevronDown size={13} /> : <ChevronUp size={13} />}

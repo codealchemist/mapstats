@@ -301,7 +301,12 @@ input[type='range']::-moz-range-thumb {
 .live-status .btn { height: 24px; border: 1px solid var(--line-2); gap: 4px; }
 .live-status .btn:hover:not(:disabled) { background: var(--hover); color: var(--ink); }
 .live-status .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-.live-pill .btn { padding: 0 9px; border-radius: 99px; }
+.live-pill .btn { padding: 0 9px; border-radius: 99px; flex-shrink: 0; }
+/* Never wider than the screen: the label gives way (ellipsis) before the pill overflows. */
+.live-pill { max-width: 100%; }
+.live-toggle { min-width: 0; overflow: hidden; }
+.live-toggle b { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.live-toggle > :not(b) { flex-shrink: 0; }
 .live-ring { flex: none; transform: rotate(-90deg); }
 .live-ring circle { fill: none; stroke-width: 2.5; }
 .live-ring .track { stroke: var(--line-2); }
@@ -616,6 +621,8 @@ a.src-btn:hover, button.src-btn:hover { border-color: var(--accent); color: var(
 .sbs-cell { padding: 8px 10px; border-bottom: 1px solid var(--line); border-left: 1px solid var(--line); display: flex; align-items: center; min-width: 0; }
 .sbs-cell.chart { align-items: stretch; }
 .sbs-chart { position: relative; width: 100%; }
+/* A chart and, on compact screens, its readout: stacked, whatever the cell's own direction. */
+.sbs-chart-box { display: flex; flex-direction: column; gap: 4px; width: 100%; min-width: 0; }
 .sbs-cell-place { display: none; }
 .sbs-na { color: var(--faint); font-size: 11.5px; font-style: italic; }
 .sbs-value { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 4px 8px; width: 100%; }

@@ -119,7 +119,8 @@ function mini(tk, { type = 'line', labels, data, color, horizontal = false, scal
 }
 
 function MiniChart({ cfg, height = 140 }) {
-  return <InteractiveChart cfg={cfg} className="sbs-chart" style={{ height }} />
+  // InteractiveChart returns the chart and its readout side by side in the tree: keep them stacked in one box.
+  return <div className="sbs-chart-box"><InteractiveChart cfg={cfg} className="sbs-chart" style={{ height }} /></div>
 }
 
 // ---------- rows ----------

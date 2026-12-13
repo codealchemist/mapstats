@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from 'react'
+import { useCallback, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import {
   X, FileText, FileSpreadsheet, ExternalLink, MapPin, Building2, Users, Mountain, Thermometer, CloudRain,
   Wind, Sun, LoaderCircle, ShieldAlert, Database, Columns3, CircleAlert, Activity, ChevronRight, Smile, Meh, Frown, Info,
@@ -23,6 +23,9 @@ import { warningsFor } from '../lib/warnings.js'
 import { agreementOf } from '../lib/sourceWeights.js'
 import { floodLevel } from './mapLayers.js'
 import { NewsSection } from './NewsSection.jsx'
+import { blockTitle } from './LiveStatus.jsx'
+import { meteo } from '../lib/meteoQueue.js'
+import { LIVE_LAYERS } from '../hooks/useLiveData.js'
 import { SourceButtons } from './SourceButtons.jsx'
 import { MeasureInfo } from './MeasureInfo.jsx'
 import { hiddenMeasures, standardOfMeasure, measureBand, scoresFor } from '../data/standards.js'
@@ -642,7 +645,11 @@ function WeightDetails({ weighted }) {
   )
 }
 
+const FLOOD_HOST = LIVE_LAYERS.find((l) => l.key === 'flood').host
+
 function FloodWatch({ flood, status, error, isCity, adHoc, onLoad, onRetry }) {
+  // An hourly or daily limit on the river service: a retry would be refused at once, so it waits for the lift.
+  const block = useSyncExternalStore(meteo.subscribe, meteo.status).blocked.find((b) => b.host === FLOOD_HOST)
   // River flow is fetched for the country's own cities only: a place found through worldwide search never gets any.
   if (!isCity || adHoc) return null
   // River flow loads on demand (hooks/useLiveData.js): one request for the whole country's cities.
@@ -663,7 +670,7 @@ function FloodWatch({ flood, status, error, isCity, adHoc, onLoad, onRetry }) {
     return (
       <div className="kv flood-load">
         <span>River flood watch <span className="muted small">· couldn’t load{error ? `: ${error}` : ''}</span></span>
-        <button className="btn ghost" onClick={onRetry}><RotateCw size={13} /> Retry</button>
+        <button className="btn ghost" onClick={onRetry} disabled={!!block} title={block ? blockTitle(block) : undefined}><RotateCw size={13} /> Retry</button>
       </div>
     )
   }

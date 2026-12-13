@@ -44,3 +44,17 @@ test('desktop charts keep their hover tooltip and show no readout', async ({ pag
   await expect(chart.locator('canvas')).toBeVisible()
   await expect(chart.locator('.chart-readout')).toHaveCount(0)
 })
+
+test('at tablet width, side-by-side charts keep their readout below the chart', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'one viewport is enough')
+  await page.setViewportSize({ width: 700, height: 900 })
+  await page.goto('/')
+  const report = await openReport(page, 'La Paz')
+  await report.getByTitle('Add to comparison').click()
+  const dialog = page.getByRole('dialog', { name: 'Compare places' })
+  const cell = dialog.locator('.sbs-cell.chart').filter({ has: page.locator('.chart-readout') }).first()
+  await cell.waitFor({ timeout: 20_000 })
+  const c = await cell.boundingBox(), chart = await cell.locator('.sbs-chart').boundingBox(), readout = await cell.locator('.chart-readout').boundingBox()
+  expect(readout.y).toBeGreaterThanOrEqual(chart.y + chart.height - 1)
+  expect(chart.width).toBeGreaterThan(c.width * 0.9)
+})

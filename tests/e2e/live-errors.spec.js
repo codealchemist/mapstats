@@ -30,3 +30,24 @@ test('an hourly limit says when it lifts, and Retry waits for it', async ({ page
   await pill(page).locator('.live-toggle').click()
   await expect(page.locator('#live-panel .live-notice.blocked')).toContainText('hourly limit for this connection was reached (Air quality)')
 })
+
+test('the limit pill fits on a phone screen', async ({ page, calls, isMobile }) => {
+  test.skip(!isMobile, 'phone width')
+  calls.faults.set('air-quality-api', { status: 429, reason: 'Hourly API request limit exceeded. Please try again in the next hour.' })
+  await page.goto('/')
+  await expect(pill(page).getByRole('button', { name: 'Retry' })).toBeDisabled({ timeout: 30_000 })
+  const box = await pill(page).boundingBox()
+  expect(box.x).toBeGreaterThanOrEqual(0)
+  expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize().width)
+})
+
+test('services blocked by different limits each say their own limit', async ({ page, calls }) => {
+  calls.faults.set('air-quality-api', { status: 429, reason: 'Hourly API request limit exceeded. Please try again in the next hour.' })
+  calls.faults.set('archive-api', { status: 429, reason: 'Daily API request limit exceeded. Please try again tomorrow.' })
+  await page.goto('/')
+  await expect(pill(page).getByRole('button', { name: 'Retry' })).toBeDisabled({ timeout: 30_000 })
+  await pill(page).locator('.live-toggle').click()
+  const notice = page.locator('#live-panel .live-notice.blocked')
+  await expect(notice).toContainText('hourly limit for this connection was reached (Air quality): it can’t load until about')
+  await expect(notice).toContainText('daily limit for this connection was reached (Heat & cold')
+})

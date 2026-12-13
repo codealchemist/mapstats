@@ -49,3 +49,26 @@ test('a city report offers to load the river flood watch', async ({ page, calls 
   await expect.poll(() => hits(calls, 'flood-api').length).toBeGreaterThan(0)
   await expect(report.getByText('River flood watch', { exact: false }).first()).toBeVisible()
 })
+
+test('a failed river load in a city report says so and loads again with Retry', async ({ page, calls }) => {
+  calls.faults.set('flood-api', { status: 400, reason: 'Cannot read the request (test)' })
+  await page.goto('/')
+  const report = await openReport(page, 'Santa Cruz')
+  await report.getByRole('button', { name: 'Load river data' }).click()
+  const row = report.locator('.flood-load')
+  await expect(row).toContainText('couldn’t load', { timeout: 30_000 })
+  calls.faults.delete('flood-api')
+  await row.getByRole('button', { name: 'Retry' }).click()
+  await expect(row).toHaveCount(0, { timeout: 30_000 })
+  await expect(report.getByText('River flood watch', { exact: false }).first()).toBeVisible()
+})
+
+test('a city report waits for the river service’s limit before offering Retry', async ({ page, calls }) => {
+  calls.faults.set('flood-api', { status: 429, reason: 'Hourly API request limit exceeded. Please try again in the next hour.' })
+  await page.goto('/')
+  const report = await openReport(page, 'Santa Cruz')
+  await report.getByRole('button', { name: 'Load river data' }).click()
+  const retry = report.locator('.flood-load').getByRole('button', { name: 'Retry' })
+  await expect(retry).toBeDisabled({ timeout: 30_000 })
+  await expect(retry).toHaveAttribute('title', /hourly limit lifts at about/)
+})
