@@ -366,7 +366,7 @@ export function ReportPanel({ entity, model, country, live, theme, onClose, onSe
               </div>
             )}
             <MissingStats entity={entity} ids={HAZARD_KEYS.filter((k) => !isOwnValue(entity, k))} />
-            <FloodWatch flood={live.flood?.[entity.id]} status={live.status.flood} error={live.errors.flood} isCity={isCity}
+            <FloodWatch flood={live.flood?.[entity.id]} status={live.status.flood} error={live.errors.flood} isCity={isCity} adHoc={!!entity.adHoc}
               onLoad={() => live.load('flood')} onRetry={() => live.retry('flood')} />
             {quakes && (
               <>
@@ -642,8 +642,9 @@ function WeightDetails({ weighted }) {
   )
 }
 
-function FloodWatch({ flood, status, error, isCity, onLoad, onRetry }) {
-  if (!isCity) return null
+function FloodWatch({ flood, status, error, isCity, adHoc, onLoad, onRetry }) {
+  // River flow is fetched for the country's own cities only: a place found through worldwide search never gets any.
+  if (!isCity || adHoc) return null
   // River flow loads on demand (hooks/useLiveData.js): one request for the whole country's cities.
   if (status === 'off') {
     return (

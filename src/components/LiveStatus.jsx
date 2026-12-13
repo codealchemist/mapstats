@@ -20,13 +20,13 @@ const COPY = {
   climateGrid: { label: 'Climate surface', role: 'Fills the gaps between cities', trigger: 'loads with the climate surface' },
   uvGrid: { label: 'UV surface', role: 'Fills the gaps between cities', trigger: 'loads with the UV surface' },
 }
-// A layer feeds scores when a scored indicator's value comes from it: scores stay provisional until it finishes.
-const SCORED_LAYERS = new Set(INDICATORS.filter((i) => i.better).map((i) => liveLayerOf(i.id)).filter(Boolean))
+// A layer feeds scores when a scored indicator's value comes from it under the selected standards (a standard can take
+// its measure from a prefilled dataset instead, e.g. UTCI): scores stay provisional until it finishes.
+const scoredLayers = (standards) => new Set(INDICATORS.filter((i) => i.better).map((i) => liveLayerOf(i.id, standards)).filter(Boolean))
 const LAYERS = Object.entries(COPY).map(([key, copy]) => {
   const l = LIVE_LAYERS.find((x) => x.key === key)
-  return { key, ...copy, host: l.host, single: !!l.single, scored: SCORED_LAYERS.has(key), after: l.priority === PRIORITY.extra ? 'starts after the scored layers' : null }
+  return { key, ...copy, host: l.host, single: !!l.single, after: l.priority === PRIORITY.extra ? 'starts after the scored layers' : null }
 })
-const SCORED = LAYERS.filter((l) => l.scored).map((l) => l.label)
 const HOSTS = new Set(LAYERS.map((l) => l.host))
 
 const failed = (s) => s === 'error' || s === 'partial'
@@ -66,11 +66,12 @@ function Ring({ value }) {
 }
 
 /** Each layer's state and the overall progress, failures, time left and score status, from the live hook's state. */
-export function summarize({ status, progress = {}, startedAt }) {
+export function summarize({ status, progress = {}, startedAt, standards }) {
+  const scored = scoredLayers(standards)
   const all = LAYERS.filter((l) => status[l.key]).map((l) => {
     const s = status[l.key], p = progress[l.key] || { loaded: 0, failed: 0, total: 0 }
     const done = p.loaded + p.failed
-    return { ...l, s, p, done, queued: s === 'loading' && done === 0 && !!l.after }
+    return { ...l, s, p, done, scored: scored.has(l.key), queued: s === 'loading' && done === 0 && !!l.after }
   })
   const off = all.filter((i) => i.s === 'off'), rows = all.filter((i) => i.s !== 'off')
   // The current round: layers started since it began (an on-demand layer asked for later starts a new one).
@@ -89,8 +90,9 @@ export function summarize({ status, progress = {}, startedAt }) {
   // Ready out of every started layer, as the panel lists them (the overall % and time left are the current round's).
   const ready = rows.filter((i) => i.s === 'ready').length
   const scoresPending = items.some((i) => i.scored && i.s === 'loading')
+  const scoredLabels = LAYERS.filter((l) => scored.has(l.key)).map((l) => l.label)
 
-  return { items, rows, off, busy, problems, failedPoints, overall, eta, ready, scoresPending }
+  return { items, rows, off, busy, problems, failedPoints, overall, eta, ready, scoresPending, scoredLabels }
 }
 
 /**
@@ -133,7 +135,7 @@ const impact = (i) => (i.s === 'loading' ? 'You can retry once the layer finishe
   : !i.scored ? '' : i.s === 'partial' ? 'Scores use the places that loaded.' : 'Scores leave this layer out.')
 
 /** Each layer's status: what it feeds, its progress, queued / loading / ready / failed, and retry. */
-export function LivePanel({ rows, off, busy, overall, eta, ready, scoresPending, errors = {}, notice, plan, onLoad, onRetry }) {
+export function LivePanel({ rows, off, busy, overall, eta, ready, scoresPending, scoredLabels = [], errors = {}, notice, plan, onLoad, onRetry }) {
   return (
     <div className="live-panel glass" id="live-panel" aria-label="Live data status">
       <div className="live-panel-head">
@@ -173,7 +175,7 @@ export function LivePanel({ rows, off, busy, overall, eta, ready, scoresPending,
         ))}
       </ul>
       <p className="muted small live-note">
-        {scoresPending && <>Scores are provisional until {SCORED.join(', ')} finish. </>}
+        {scoresPending && <>Scores are provisional until {scoredLabels.join(', ')} finish. </>}
         Requests are paced to Open-Meteo’s free limit (600 calls a minute), so large countries fill in over a few minutes; results are cached for the next visit.
       </p>
     </div>
@@ -184,14 +186,14 @@ export function LivePanel({ rows, off, busy, overall, eta, ready, scoresPending,
  * Loading status of the live layers: one pill with overall progress, failures, time left and whether scores are
  * final, plus a Retry button when layers failed; a click opens each layer's status. Hidden once all loaded.
  */
-export function LiveStatus({ status, progress = {}, errors = {}, error, startedAt, onLoad, onRetry }) {
+export function LiveStatus({ status, progress = {}, errors = {}, error, startedAt, standards, onLoad, onRetry }) {
   const [open, setOpen] = useState(false)
   const ref = useRef(null)
   useDismiss(ref, open, useCallback(() => setOpen(false), []))
   const queue = useSyncExternalStore(meteo.subscribe, meteo.status)
   const now = useNow(queue.pausedUntil)
 
-  const sum = summarize({ status, progress, startedAt })
+  const sum = summarize({ status, progress, startedAt, standards })
   const { busy, problems, failedPoints, overall, eta, ready, rows, scoresPending } = sum
   const notice = queueNotice(queue, now)
   if (!busy && !problems.length && !error) return null
