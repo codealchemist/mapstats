@@ -95,10 +95,13 @@ const json = (body) => ({ status: 200, contentType: 'application/json', headers:
  * for tests that check which layers loaded. `calls.faults` makes an API fail until the entry is removed:
  * calls.faults.set('air-quality-api', { status: 429, reason: 'Hourly API request limit exceeded…' }).
  */
-export async function mockServices(page) {
+export async function mockServices(page, { appOrigin } = {}) {
   const calls = []
   calls.faults = new Map()
-  await page.route((url) => url.hostname !== 'localhost' && url.hostname !== '127.0.0.1', (route) => {
+  // The app itself loads normally: from localhost, or from `appOrigin` when it runs elsewhere (a preview or LAN URL).
+  const app = appOrigin ? new URL(appOrigin).origin : null
+  const own = (url) => url.hostname === 'localhost' || url.hostname === '127.0.0.1' || url.origin === app
+  await page.route((url) => !own(url), (route) => {
     const url = new URL(route.request().url())
     calls.push(url)
     const fault = [...calls.faults].find(([api]) => isApi(url, api))?.[1]
