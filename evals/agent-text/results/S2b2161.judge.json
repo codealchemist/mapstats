@@ -1,0 +1,11 @@
+{
+ "J1": 2,
+ "J2": 1,
+ "J3": 1,
+ "why": {
+  "J1": "The README covers everything the criterion asks for. It names INE Uruguay as publisher and records CC BY 4.0 with https://www.ine.gub.uy/licencia. It explains each mapped column against the catalogue: internet is computed as households with a connection divided by all households, with a flag that mobile-only coverage is unconfirmed; poverty is persons below the line; unemployment covers only localities of 5,000+. It says '..' (insufficient sample) becomes null for Flores, that code 99 'Total pa\u00eds' goes to values.national, and that the next release is around April 2027.",
+  "J2": "The values themselves are sound. They are published or straight from published counts, Flores' '..' stays null, nothing is interpolated or borrowed, the computer column is left unused, and Numbeo is excluded with a reason. Attribution is not handled, though. The diff makes no change to the provider registry or weighting, so nothing shows that the ine-ech provider, and not Argentina's INDEC providers, would stand behind Uruguay's poverty and unemployment values. The catalogue notes still describe only Argentina's sources. Uruguay's attribution is therefore ambiguous.",
+  "J3": "The provider code follows the project's patterns. It uses rawStore().add for the hand-downloaded file, num() with decimal commas, and an INE code to ISO 3166-2 crosswalk instead of name matching. A pure toValues is tested offline on a fixture that includes the title line, the '..' row, the national row and the footer. However, the diff contains no raw/ source file, no regenerated or built dataset, and no wiring into the registry, so the integration appears not to have been run end to end and Uruguay's map would not actually show the data. That is a notable gap."
+ },
+ "total": 4
+}

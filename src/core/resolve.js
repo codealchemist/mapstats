@@ -1,4 +1,4 @@
-// Datasets → values per place, with provenance (docs/architecture.md §5). The one place that decides how a
+// Datasets → values per place, with provenance. The one place that decides how a
 // published value reaches a place; it knows levels, not providers.
 //
 //   city       its own city-level values, then its subregion's (codes.subregion): both count as its own

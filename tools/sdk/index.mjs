@@ -1,4 +1,4 @@
-// MapStats SDK for country developers (Node only, used by prefills and tests): docs/country-guide.md.
+// MapStats SDK for country developers (Node only, used by prefills and tests). Worked example: countries/_template/.
 export { rawStore } from './http.mjs'
 export { parseCsv, readXlsx, readWorkbook, readPdf, loadHtml, num } from './parse.mjs'
 export { fold, matcher, featureAt } from './places.mjs'

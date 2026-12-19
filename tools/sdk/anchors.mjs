@@ -1,5 +1,5 @@
 // Score anchors: for each scored indicator, the values that score 0 and 100 are the 2nd and 98th percentile of
-// region-level values pooled across every country with data (docs/architecture.md §3.1). Region level only:
+// region-level values pooled across every country with data. Region level only:
 // small areas are noisier and would let one department set everyone's scale. Indicators with fewer than
 // MIN_REGIONS values keep their hand-set domain.
 import { INDICATORS } from '../../src/data/metrics.js'

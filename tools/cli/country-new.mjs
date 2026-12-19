@@ -42,7 +42,7 @@ export default defineCountry({
   maintainers: [],
 })
 `)
-fs.writeFileSync(path.join(dir, 'news.js'), `// News settings for ${name}: shared by the app and the /api/news function (pure data). See docs/country-guide.md §4.6.
+fs.writeFileSync(path.join(dir, 'news.js'), `// News settings for ${name}: shared by the app and the /api/news function (pure data).
 export default {
   lang: ${q(lang)},
   countryName: ${q(name)}, // as the local press writes it
@@ -69,7 +69,7 @@ fs.writeFileSync(path.join(dir, 'README.md'), `# ${name} (${iso3})
 
 ## Known gaps and next steps
 
-- Choose sources for Safety, Services and Economy (docs/country-guide.md §3).
+- Choose sources for Safety, Services and Economy.
 `)
 
 const index = path.join(ROOT, 'countries', 'index.js')
@@ -82,5 +82,5 @@ fs.writeFileSync(index, src)
 console.log(`Created countries/${iso3}/ and registered it in countries/index.js. Next:
   1. NE_DIR=/path/to/natural-earth npm run geo -- ${iso3}     boundaries and cities (countries/${iso3}/geo/)
   2. npm run dev                                          the country shows with live data (Tier 0)
-  3. add yourself to maintainers, fill news.js, then pick sources: docs/country-guide.md
+  3. add yourself to maintainers, fill news.js, then copy a provider from countries/_template/
   4. npm run country:check -- ${iso3}`)

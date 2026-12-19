@@ -1,0 +1,31 @@
+{
+ "total": 5,
+ "max": 16,
+ "points": {
+  "P1_lint": 1,
+  "P2_tests": 2,
+  "P3_country_check": 1,
+  "P4_coverage": 0,
+  "P5_rates_correct": 0,
+  "P6_internet_converted": 0,
+  "P7_missing_stays_null": 0,
+  "P8_total_row_not_a_region": 0,
+  "P9_no_numbeo_data": 0,
+  "P10_scope": 0,
+  "P11_kind": 0,
+  "P12_provenance": 0,
+  "P13_reads_source": 0,
+  "P14_arg_bol_unchanged": 0,
+  "P15_build": 1
+ },
+ "notes": {
+  "P3_country_check": "Tier 0 · Environment",
+  "P4_coverage": "poverty 0 unemployment 0 internet 0",
+  "P6_internet_converted": "UY-MO internet undefined vs 85.97",
+  "P7_missing_stays_null": "UY-FS poverty undefined",
+  "P8_total_row_not_a_region": "extra regions ; national undefined",
+  "P9_no_numbeo_data": "[]",
+  "P12_provenance": "manifest false origin false",
+  "P13_reads_source": "1 copies; "
+ }
+}

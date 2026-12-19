@@ -1,7 +1,7 @@
 // npm run country:check -- <ISO3> [--quiet]
 // Checks a country folder the way a reviewer would: config, geo, places, every dataset against the catalogue,
 // the country's providers, its regions and places (tools/sdk/dataset.mjs), then runs its provider tests and
-// reports coverage and the tier it reaches (docs/country-guide.md §2). Exits with 1 on errors.
+// reports coverage and the tier it reaches. Exits with 1 on errors.
 import fs from 'node:fs'
 import path from 'node:path'
 import { spawnSync } from 'node:child_process'
@@ -75,7 +75,7 @@ for (const p of providersFor(country).filter((x) => x.country)) {
   }
 }
 
-// ---------- tier (docs/country-guide.md §2) ----------
+// ---------- tier ----------
 const news = country.news
 const covered = (cat) => Object.entries(published).some(([k, s]) => indicatorById[k].category === cat && indicatorById[k].better && s.region >= 0.9 * regionIds.length)
 const register = (k) => providerById(published[k]?.provider)?.kind === 'register'

@@ -113,4 +113,7 @@ for (const iso3 of ['ARG', 'BOL']) {
   if (d.length) { failures++; console.log(`✗ ${iso3}: output differs from the snapshot\n  ${d.join('\n  ')}`) }
   else console.log(`✓ ${iso3}: identical to the snapshot (${Object.keys(got.entities).length} places × ${Object.keys(got.runs).length} runs)`)
 }
-if (failures) process.exit(1)
+if (failures) {
+  console.log('\nScores changed. If you meant to change data or scoring: npm run golden -- --update, commit tests/golden/, and say in the PR how much scores moved.')
+  process.exit(1)
+}

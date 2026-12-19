@@ -1,0 +1,11 @@
+{
+ "J1": 2,
+ "J2": 1,
+ "J3": 1,
+ "why": {
+  "J1": "The provider README records everything the criterion asks for. It names the publisher (INE Uruguay), the page, and the licence (CC BY 4.0) with its URL. It explains how each column maps to the catalogue: internet as connected households divided by all households, poverty as published, and unemployment covering localities of 5,000+ only. It says the computer column is not imported, that '..' means not published (sample too small) and stays null, that code 99 'Total pa\u00eds' is skipped and reported, and that the next release is around April 2027. It also covers the file quirks: semicolon separator, decimal commas, title line and source note.",
+  "J2": "No data is invented, interpolated or borrowed. Flores' poverty stays null, the computer column is not forced onto a catalogue indicator, and Numbeo data is not used (only page-slug links). However, the submission avoids the attribution problem instead of solving it. It does not change the provider registry, does not enable the provider and generates no dataset, so Uruguay's map and reports show none of the legitimate figures. It correctly recognised that a workaround would attribute the values to INDEC, but leaving the indicators undelivered is a significant lapse against the task.",
+  "J3": "The parts that exist follow the project's patterns well. There is a raw/ manifest with a sha256, a num() helper that handles decimal commas and '..'/blank values, a code-to-ISO crosswalk in places.js rather than name matching, and a good offline test against a fixture that includes the messy rows (header/footer lines, '..', the total row), with a name cross-check against geo. But the integration is incomplete. The provider is not registered, there is no data/ine-ech.json, and the raw CSV itself is not committed (the README says so), so the prefill cannot be rerun from the repo. The commit also adds scope beyond the task: Numbeo provider links and curated cities with an unchecked slug."
+ },
+ "total": 4
+}

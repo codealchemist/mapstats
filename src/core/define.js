@@ -1,4 +1,4 @@
-// Contracts between a country folder and the core (docs/architecture.md §4). Browser-safe: imported by
+// Contracts between a country folder and the core. Browser-safe: imported by
 // country manifests, which the app, the news function and the scripts all load.
 
 const fail = (who, msg) => { throw new Error(`${who}: ${msg}`) }
@@ -46,7 +46,7 @@ export function defineCountry(c) {
   })
 }
 
-// Base reliability by kind of source (docs/architecture.md §4.2), shown verbatim in reports and the sources view.
+// Base reliability by kind of source, shown verbatim in reports and the sources view.
 export const KINDS = {
   register: { w: 1.0, why: 'official register of recorded cases' },
   measurement: { w: 1.0, why: 'physical measurement / reanalysis' },

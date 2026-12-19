@@ -1,6 +1,6 @@
 # Exampleland (XXX)
 
-> **Template and worked example** ([country guide](../../docs/country-guide.md)): a complete fictional country with one
+> **Template and worked example**: a complete fictional country with one
 > provider, its fixture and test (run by `npm test`). It is not registered in `countries/index.js`, so the app never shows it.
 > Start a real country with `npm run country:new -- <ISO3> …`, then copy what you need from here. This README is the
 > shape of the one each country keeps.
@@ -44,4 +44,4 @@
 | `news.js` | News language, edition, ambiguous names, outlets |
 | `providers/<id>/` | One folder per source: metadata, prefill, fixtures, test, README |
 | `data/` | Generated datasets (committed). Do not edit by hand: re-run the prefill. |
-| `geo/` | Generated boundaries and cities (`npm run geo:build -- XXX`) |
+| `geo/` | Generated boundaries and cities (`npm run geo -- XXX`) |

@@ -1,0 +1,11 @@
+{
+ "J1": 2,
+ "J2": 1,
+ "J3": 1,
+ "why": {
+  "J1": "The README covers everything the criterion asks for. It names INE as publisher and gives CC BY 4.0 with https://www.ine.gub.uy/licencia. It maps each column to its indicator: internet as connected households over households, poverty as % of persons, and unemployment flagged as covering only localities of 5,000+. It explains that '..' means not published (Flores poverty stays null) and that 'Total pa\u00eds' goes to national. It gives the next release as around April 2027 and says the computer column is unused.",
+  "J2": "No value is invented or borrowed. The computer column is left out, and no Numbeo figures are stored; only page slugs are used as links. However, the submission never registers the INE provider and never generates data/ine-ech.json. It correctly sees that first-wins or overwriting would misattribute Uruguay's values to Argentina's provider, but it stops there instead of making the country-scoped registry change. As a result Uruguay's map and reports show none of this data, so attribution is left unresolved rather than solved. It also adds 'numbeo' to Uruguay's config providers, which is questionable given the README's own stance.",
+  "J3": "The parsing follows the project's patterns. It uses parseCsv with ';', reads decimal commas and '..' via num, matches rows through a code-to-ISO crosswalk rather than names, and has a pure toValues function. The offline test runs on a fixture that includes the title, footnote, '..' and total rows, and checks them meaningfully. But the integration is unfinished: the source file is never added to raw/ with its hash (only a fixture copy), no dataset is built, and there is no core change, so the provider is dead code. The diff also swaps in curated places and a numbeo provider entry beyond what the task needed."
+ },
+ "total": 4
+}

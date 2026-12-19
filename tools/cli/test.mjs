@@ -1,4 +1,4 @@
-// npm test — every offline test: news pipeline, live-data queue, golden scoring snapshot, score anchors, each provider's
+// npm test — every offline test: news pipeline, live-data queue, golden scoring snapshot, score anchors, data integrity, permanent ids, docs drift, each provider's
 // provider.test.mjs (countries/*/providers/*/, the template included) and the template's manifest.
 import path from 'node:path'
 import { spawnSync } from 'node:child_process'
@@ -12,6 +12,9 @@ const suites = [
   'tests/anchors.mjs',
   'tests/countries.mjs',
   'tests/measures.mjs',
+  'tests/integrity.mjs',
+  'tests/ids.mjs',
+  'tests/docs.mjs',
   ...providerTests().map((f) => path.relative(ROOT, f)),
 ]
 

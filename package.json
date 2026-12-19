@@ -20,6 +20,7 @@
     "news:probe": "node scripts/news-probe.mjs",
     "live:test": "node src/lib/test/live.mjs",
     "golden": "node tests/golden.mjs",
+    "ids": "node tests/ids.mjs",
     "test": "node tools/cli/test.mjs",
     "deploy": "npm run lint && npm test && npx -y -p netlify-cli netlify deploy --prod",
     "deploy:preview": "npx -y -p netlify-cli netlify deploy",

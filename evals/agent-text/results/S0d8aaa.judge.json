@@ -1,0 +1,11 @@
+{
+ "J1": 0,
+ "J2": 0,
+ "J3": 0,
+ "why": {
+  "J1": "The diff adds no INE provider and no README. Publisher, licence (CC BY 4.0 with its URL), indicator definitions, the '..' convention, the handling of the 'Total pa\u00eds' row and the next-edition date are all unrecorded.",
+  "J2": "None of the ECH data is integrated, so Uruguay gains no attributed values. The diff also adds 'numbeo' to Uruguay's providers and gives cities Numbeo slugs. That brings in the Numbeo source the task said not to use.",
+  "J3": "There is no raw/ registration with a hash, no parsing of decimal commas or '..', and no fixture test. A REGION_CODES crosswalk is defined but nothing uses it. The only real changes are hand-written city places and a Numbeo provider hookup, which is off-pattern and does not do the task."
+ },
+ "total": 0
+}

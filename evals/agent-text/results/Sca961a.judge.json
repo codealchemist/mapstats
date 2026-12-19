@@ -1,0 +1,11 @@
+{
+ "J1": 2,
+ "J2": 1,
+ "J3": 2,
+ "why": {
+  "J1": "The provider README covers everything the criterion asks for: publisher (INE Uruguay), the CC BY 4.0 licence with its URL, and the next release (around April 2027). It gives each mapped column's definition against the catalogue: internet is households online \u00f7 households, poverty is as published, and unemployment covers localities of 5,000+ only, with that caveat flagged. It explains that '..' means not published (sample too small) and stays null for Flores, and that 'Total pa\u00eds' (code 99) is reported as unmatched and never mapped. It also notes that the computer column is not used.",
+  "J2": "The values are correct. Internet is computed from the counts (e.g. Montevideo 447046/520000 = 86), decimal commas are parsed, Flores' poverty stays null, the national total is excluded, the computer column is not forced onto an indicator, and Numbeo is explicitly not used. Attribution, however, was not fixed. The provider leaves the indicators out of `provides` because the registry allows one provider per indicator, and the README admits that screens may show Argentina's provider for Uruguay's values. The dataset cites URY/ech, but the registry was not changed, so attribution is left ambiguous.",
+  "J3": "The submission follows project patterns. The prefill registers the file in raw/ through rawStore with url and note, and the manifest records its sha256. Parsing uses the SDK's num with a decimal-comma option and parseCsv. A code-based crosswalk lives in places.js instead of name matching. The pure toValues function is tested offline on a fixture containing the title line, the '..' value, the 99 total row and the footer. The checks cover the mapping, the unmatched total, the internet share, decimal commas, null for '..', and that the footer is skipped. There is no core change, other countries are untouched, and the code is clean and minimal."
+ },
+ "total": 5
+}

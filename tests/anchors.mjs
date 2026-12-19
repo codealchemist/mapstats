@@ -8,5 +8,5 @@ import { currentAnchors, ANCHORS_FILE } from '../tools/cli/anchors.mjs'
 check('quantile interpolates', quantile([0, 10], 0.25) === 2.5 && quantile([1, 2, 3, 4, 5], 0.5) === 3)
 const committed = JSON.parse(fs.readFileSync(ANCHORS_FILE, 'utf8'))
 const current = await currentAnchors()
-check('src/data/anchors.json is up to date with the datasets (npm run anchors)', JSON.stringify(committed) === JSON.stringify(current))
+check('src/data/anchors.json is up to date with the datasets (datasets changed? npm run anchors, then npm run golden -- --update)', JSON.stringify(committed) === JSON.stringify(current))
 done()
